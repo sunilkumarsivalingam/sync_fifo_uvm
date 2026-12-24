@@ -28,6 +28,7 @@ class sync_fifo_agent extends uvm_agent;
         if (get_is_active() == UVM_ACTIVE) begin
             //Sequence to Sequencer
             drv.seq_item_port.connect(sqr.seq_item_export);
+            // Sequencer to Driver?
         end
 
     endfunction

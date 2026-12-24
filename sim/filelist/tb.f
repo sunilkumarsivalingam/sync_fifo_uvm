@@ -1,6 +1,10 @@
 +incdir+../../../tb/agent
 +incdir+../../../tb/sequences
 +incdir+../../../tb/env
++incdir+../../../tb/tests
 ../../../tb/agent/sync_fifo_agent_pkg.sv
 ../../../tb/sequences/sync_fifo_seq_pkg.sv
 ../../../tb/env/sync_fifo_env_pkg.sv
+../../../tb/tests/sync_fifo_test_pkg.sv
+../../../tb/assertions/sync_fifo_assertions.sv
+../../../tb/top/sync_fifo_tb.sv

@@ -5,5 +5,6 @@ package sync_fifo_seq_pkg;
 
     `include "uvm_macros.svh"
     `include "sync_fifo_reset_seq.svh"
+    `include "sync_fifo_seq.svh"
 
 endpackage

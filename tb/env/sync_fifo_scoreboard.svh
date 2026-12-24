@@ -37,15 +37,15 @@ class sync_fifo_scoreboard extends uvm_scoreboard;
 
     function void print_comparison(sync_fifo_seq_item actual_trn, sync_fifo_seq_item expected_trn);
         $display("+------------------+------------+------------+");
-        $display("| Transaction Item | Expected   | Actual     |");
+        $display("| Transaction Item |  Expected  |    Actual  |");
         $display("+------------------+------------+------------+");
-        $display("| reset            |    %-1b       |    %b       |", expected_trn.reset, actual_trn.reset);
-        $display("| wr_en            |    %-1b       |    %b       |", expected_trn.wr_en, actual_trn.wr_en);
-        $display("| rd_en            |    %-1b       |    %b       |", expected_trn.rd_en, actual_trn.rd_en);
-        $display("| data_in          |    %d     |    %d     |", expected_trn.data_in, actual_trn.data_in);
-        $display("| data_out         |   %d      |   %d      |", expected_trn.data_out, actual_trn.data_out);
-        $display("| full             |    %-1b       |    %b       |", expected_trn.full, actual_trn.full);
-        $display("| empty            |    %-1b       |    %b       |", expected_trn.empty, actual_trn.empty);
+        $display("| reset            |     %-b      |      %b     |", expected_trn.reset, actual_trn.reset);
+        $display("| wr_en            |     %-b      |      %b     |", expected_trn.wr_en, actual_trn.wr_en);
+        $display("| rd_en            |     %-b      |      %b     |", expected_trn.rd_en, actual_trn.rd_en);
+        $display("| data_in          |   %d      |    %d     |", expected_trn.data_in, actual_trn.data_in);
+        $display("| data_out         |   %d      |    %d     |", expected_trn.data_out, actual_trn.data_out);
+        $display("| full             |     %-b      |      %b     |", expected_trn.full, actual_trn.full);
+        $display("| empty            |     %-b      |      %b     |", expected_trn.empty, actual_trn.empty);
         $display("+------------------+------------+------------+");
     endfunction
 

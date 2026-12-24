@@ -42,11 +42,14 @@ class sync_fifo_predictor extends uvm_component;
 
         end
         else begin
+            // Write Prediction
             if(observed_trn.wr_en && !full_before) begin
                 ref_mem.push_back(observed_trn.data_in);
                 occupancy++;
             end
-            else if (observed_trn.rd_en && !empty_before) begin
+            
+            // Read Prediction
+            if (observed_trn.rd_en && !empty_before) begin
                 expected_data_out = ref_mem.pop_front();
                 occupancy--;
             end

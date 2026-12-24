@@ -1,12 +1,27 @@
 #!/usr/bin/env bash
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-FILELIST_DIR="${SCRIPT_DIR}/../filelist"
+RUN_DIR="$(pwd)"
 
-echo "Compile directory: $PWD"
+echo "Run directory: ${RUN_DIR}"
 
-xrun -64bit -sv -uvm -compile \
+xrun \
+    -64bit \
+    -sv \
+    -uvm \
     -timescale 1ns/1ps \
-    -f "${FILELIST_DIR}/rtl.f" \
-    -f "${FILELIST_DIR}/tb.f"
+    -f "${SCRIPT_DIR}/../filelist/rtl.f" \
+    -f "${SCRIPT_DIR}/../filelist/tb.f" \
+    -top sync_fifo_tb \
+    -access +rwc \
+    -l "${RUN_DIR}/xrun.log" \
+    -coverage all \
+    -abvcoveron \
+    -abvrecordvacuous \
+    -covworkdir "${RUN_DIR}/cov_work" \
+    -covscope sync_fifo \
+    -covtest uvm_run \
+    -covoverwrite \
+    "$@"
