@@ -9,6 +9,33 @@ This project verifies a parameterized SystemVerilog FIFO using a black-box UVM t
 - A successful read returns the oldest stored word. The output holds its previous value whenever no read is accepted.
 - Read and write acceptance use the FIFO state before the rising edge. When both enables are high, an empty FIFO accepts only the write, a full FIFO accepts only the read, and a partially occupied FIFO accepts both.
 
+## Verification test plan
+
+**2 completed · 9 partially covered · 7 pending** across 18 planned checks. Completed means the named test ran successfully. Partial means random traffic exercised the behavior and the dedicated test remains open. Pending means the planned scenario still needs implementation or verification.
+
+| ID | Test | Status | Stimulus and expected behavior |
+| --- | --- | --- | --- |
+| TC01 | Initial reset | Completed | `sync_fifo_reset_test` checked that reset clears `full`, asserts `empty` and zeros `data_out`. |
+| TC02 | Reset during traffic | Pending | Reset a nonempty FIFO with requests active. Verify reset takes priority and no old words reappear. |
+| TC03 | Basic write and read | Partial | Write one known word to an empty FIFO, read it back and check the return to empty. |
+| TC04 | FIFO ordering | Partial | Write distinct and repeated words, then check every read for loss, duplication and reordering. |
+| TC05 | Fill FIFO | Partial | Issue `DEPTH` writes from empty. Check that only the last accepted write asserts `full`. |
+| TC06 | Drain FIFO | Partial | Read all words from a full FIFO. Check that only the last accepted read asserts `empty`. |
+| TC07 | Overflow and recovery | Partial | Fill the FIFO, attempt three extra writes, read once, write a new word and drain. Verify rejected writes caused no corruption. |
+| TC08 | Underflow and recovery | Partial | Attempt repeated reads while empty. Check output stability, then write and read a known word. |
+| TC09 | Simultaneous requests while empty | Partial | Accept only the write, hold the output and verify the written word on the next read. |
+| TC10 | Simultaneous requests while full | Partial | Accept only the read. Verify the oldest word, deassertion of `full` and rejection of the new word. |
+| TC11 | Simultaneous requests at partial occupancy | Partial | Test at occupancy 1 and `DEPTH-1`. Accept both operations, preserve occupancy and check ordering. |
+| TC12 | Data patterns | Pending | Write and read all zeros, all ones, alternating bits and repeated values. Check each returned word. |
+| TC13 | Pointer wraparound | Pending | Repeat fill and drain cycles across several FIFO lengths. Check ordering and flags through each wrap. |
+| TC14 | Back-to-back traffic | Pending | Remove the driver's idle gap for this test. Issue requests on consecutive clocks and check every transfer. |
+| TC15 | Constrained-random read/write | Completed | `sync_fifo_read_write_test` passed all 21 comparisons with reset plus 20 random items. A 200-item run extended coverage. |
+| TC16 | Random stress | Pending | Run at least 2,000 random items, drain remaining words and check for unmatched transactions. |
+| TC17 | Multi-seed regression | Pending | Run multiple seeds in separate directories. Record outcomes and retain failing seeds for replay. |
+| TC18 | Parameter sweep | Pending | Repeat boundary and ordering tests across supported depths and widths, rebuilding for each configuration. |
+
+**Next task — TC12.** After reset, write an all-ones word with reads disabled. Then issue a read-only request and verify the scoreboard result and the `data_out_max` bin.
+
 ## Run a simulation
 
 The simulation scripts use Cadence Xcelium (`xrun`) and Integrated Metrics Center (`imc`). The recorded runs used Xcelium 25.03-s013 with Cadence UVM 1.1d.
